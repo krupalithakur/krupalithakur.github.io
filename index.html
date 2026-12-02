@@ -9,111 +9,159 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Single-column academic page: hero, then research first, then evidence. One violet accent, coral for calls to action. */
+/* Full-width colour bands, one per section, each with its own accent. Navy ink, teal, marigold, rose. */
 :root{
-  --bg:#FBFAFE; --surface:#FFFFFF; --ink:#1A1530; --muted:#5D5775; --line:#E7E3F2;
-  --accent:#5B34C9; --accent-soft:#F0EBFF; --coral:#E24E56; --teal:#0B8A8A;
+  --ink:#14213D; --muted:#4B5873; --line:#D9E0EC; --surface:#FFFFFF; --page:#FFFFFF;
+  --navy:#14213D; --navy-2:#1F3360; --on-navy:#F2F5FB; --on-navy-muted:#B9C4DA;
+  --teal:#0E7C7B; --teal-bg:#E6F4F2;
+  --gold:#E89F00; --gold-ink:#8A5A00; --gold-bg:#FFF4DC;
+  --rose:#D6456E; --rose-bg:#FCEAF0;
+  --sky-bg:#EDF2FA;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#110E1F; --surface:#19152B; --ink:#ECE9F8; --muted:#A9A3C4; --line:#2C2647;
-    --accent:#A991FF; --accent-soft:#251E44; --coral:#FF7C83; --teal:#4FD1C5;
+    --ink:#E9EEF8; --muted:#A8B3CA; --line:#2A3655; --surface:#18223A; --page:#0F1729;
+    --navy:#0A1122; --navy-2:#16213F; --on-navy:#F2F5FB; --on-navy-muted:#A8B3CA;
+    --teal:#4FC7BF; --teal-bg:#0F2A2E;
+    --gold:#F6B73C; --gold-ink:#F6B73C; --gold-bg:#2B2310;
+    --rose:#F27A9C; --rose-bg:#2E1726;
+    --sky-bg:#131D33;
     color-scheme:dark;
   }
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
-a{color:var(--accent);text-underline-offset:3px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
+a{color:var(--teal);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:0;text-wrap:balance}
+h1,h2,h3,h4{text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:0}
 p{margin:0 0 1rem}
-
-.wrap{max-width:860px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* Top bar */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
-.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--on-navy);text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none}
 .top nav::-webkit-scrollbar{display:none}
-.top nav a{color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:500;white-space:nowrap;padding:.3rem 0}
-.top nav a:hover{color:var(--ink)}
+.top nav a{color:var(--on-navy-muted);text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap;padding:.3rem 0;border-bottom:2px solid transparent}
+.top nav a:hover{color:#fff;border-bottom-color:var(--gold)}
+
+/* Bands */
+.band{padding-block:3.5rem}
+.band > .wrap > h2{font-size:2rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.6rem}
+.band > .wrap > h2::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--accent);flex:none}
+.sub{color:var(--muted);margin-bottom:1.75rem}
+h3{font-size:1.3rem;margin:2.5rem 0 1rem}
+.band-hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--on-navy);padding-block:4rem 3.5rem}
+.band-research{background:var(--teal-bg);--accent:var(--teal)}
+.band-pubs{background:var(--page);--accent:var(--gold)}
+.band-exp{background:var(--sky-bg);--accent:var(--navy-2)}
+.band-talks{background:var(--teal);color:#fff;--accent:var(--gold)}
+.band-comm{background:var(--rose-bg);--accent:var(--rose)}
+@media (prefers-color-scheme:dark){.band-talks{background:#0F3B3D}.band-exp{--accent:#7F9BD6}}
 
 /* Hero */
-.hero{padding-block:4rem 3rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
-.avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;position:relative;overflow:hidden;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
-.avatar span{font-family:var(--serif);font-size:2.6rem;color:var(--accent)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:2.25rem;align-items:center}
+.avatar{width:136px;height:136px;border-radius:50%;background:var(--navy-2);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 0 4px var(--gold)}
+.avatar span{font-family:var(--serif);font-size:2.8rem;color:var(--gold)}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.01em}
-.hero .role{color:var(--muted);margin:.35rem 0 1rem;font-size:1.02rem}
-.thesis{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin:0 0 1.25rem;max-width:60ch}
-.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.86rem;padding:.3rem .8rem;border-radius:999px;margin-bottom:1.25rem}
+.hero h1{font-size:clamp(2.3rem,5vw,3.2rem);letter-spacing:-.01em;color:#fff}
+.hero .role{color:var(--on-navy-muted);margin:.35rem 0 1rem;font-size:1rem}
+.thesis{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin:0 0 1.25rem;max-width:60ch;color:var(--on-navy)}
+.pill{display:inline-block;background:var(--gold);color:#2A1C00;font-weight:600;font-size:.86rem;padding:.32rem .85rem;border-radius:999px;margin-bottom:1.25rem}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .btn{display:inline-block;padding:.55rem 1.05rem;border-radius:10px;font-weight:600;font-size:.93rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
-.btn.primary:hover{filter:brightness(1.06)}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#2A1C00}
+.btn.primary:hover{filter:brightness(1.05)}
+.band-hero .btn:not(.primary),footer .btn:not(.primary){background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.band-hero .btn:not(.primary):hover,footer .btn:not(.primary):hover{border-color:var(--gold)}
 
-/* Sections */
-section{padding-block:2.75rem;border-top:1px solid var(--line)}
-section > h2{font-size:1.9rem;margin-bottom:.4rem}
-.sub{color:var(--muted);margin-bottom:1.75rem}
-h3{font-size:1.3rem;margin:2.25rem 0 1rem}
-
-/* Research questions: the page's one bold element */
-.qs{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:q}
-.qs li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:1.2rem 1.35rem}
+/* Research questions: three colours */
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.qs li{background:var(--surface);border-radius:14px;padding:1.2rem 1.35rem;border-left:5px solid var(--teal)}
+.qs li:nth-child(2){border-left-color:var(--rose)}
+.qs li:nth-child(3){border-left-color:var(--gold)}
 .qs q{display:block;quotes:none;font-family:var(--serif);font-size:1.22rem;line-height:1.4;margin-bottom:.45rem}
 .qs small{display:block;color:var(--muted);font-size:.93rem}
 
 /* Entries */
-.entry{display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.entry:last-child{border-bottom:none}
+.entry{display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.entry:last-of-type{border-bottom:none}
 .when{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;padding-top:.15rem}
 .entry h4{margin:0;font-size:1.05rem;font-weight:600}
-.where{color:var(--accent);font-size:.94rem;font-weight:500;margin:.1rem 0 .45rem}
+.where{color:var(--accent,var(--teal));font-size:.94rem;font-weight:600;margin:.1rem 0 .45rem}
+.band-research .where{color:var(--teal)}
+.band-exp .where{color:var(--ink)}
 .entry p:last-child,.entry ul:last-child{margin-bottom:0}
 .entry ul{margin:.2rem 0 0;padding-left:1.1rem}
 .entry li{margin-bottom:.25rem}
+.band-research .entry{border-bottom-color:rgba(14,124,123,.18)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-.tags span{font-size:.8rem;padding:.15rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.tags span{font-size:.8rem;padding:.15rem .6rem;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.result{display:flex;flex-wrap:wrap;gap:1.75rem;margin:.6rem 0 .9rem}
+.result div{display:flex;flex-direction:column}
+.result b{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--teal);line-height:1.1;font-variant-numeric:tabular-nums}
+.result span{font-size:.82rem;color:var(--muted)}
+
+/* Project cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.card{background:var(--surface);border-radius:12px;padding:1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem;border-top:4px solid var(--teal)}
+.card:nth-child(2){border-top-color:var(--rose)}
+.card:nth-child(3){border-top-color:var(--gold)}
+.card:nth-child(4){border-top-color:var(--navy-2)}
+.card h4{margin:0;font-size:1rem;font-weight:600;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.card a{font-weight:600;font-size:.9rem}
 
 /* Publications */
-.pubs{margin:0;padding-left:1.3rem}
-.pubs li{margin-bottom:1.1rem;padding-left:.25rem}
-.pubs li::marker{color:var(--accent);font-weight:600}
+.pubs{margin:0;padding-left:1.4rem}
+.pubs li{margin-bottom:1.1rem;padding-left:.3rem}
+.pubs li::marker{color:var(--gold-ink);font-weight:700}
 .pubs .t{font-weight:600}
 .pubs .v{color:var(--muted);font-style:italic}
+.band-pubs .where{color:var(--gold-ink)}
 
-/* Talks & awards */
-.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:center;margin-bottom:1.5rem}
-.feature img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:62% 35%;width:100%}
-.feature h4{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin:0 0 .4rem}
+/* Talks band (dark teal) */
+.band-talks h2,.band-talks h4{color:#fff}
+.band-talks .sub,.band-talks .list .what span,.band-talks .when{color:rgba(255,255,255,.78)}
+.band-talks a{color:#FFE08A}
+.band-talks .list li{border-bottom-color:rgba(255,255,255,.18)}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:center;margin-bottom:1.75rem}
+.feature img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:62% 35%;width:100%;box-shadow:0 0 0 4px var(--gold)}
+.feature h4{font-family:var(--serif);font-size:1.35rem;font-weight:500;margin:0 0 .4rem}
 .list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:none}
 .list .what strong{font-weight:600}
 .list .what span{color:var(--muted)}
+.band-comm .list li{border-bottom-color:rgba(214,69,110,.2)}
+.band-comm .list .when{color:var(--rose);font-weight:600}
 
 .skills{display:grid;grid-template-columns:10rem 1fr;gap:.5rem 1.25rem;margin:0}
 .skills dt{font-weight:600;font-size:.95rem}
 .skills dd{margin:0;color:var(--muted);font-size:.95rem}
 
-footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem;color:var(--muted);font-size:.92rem}
-footer .links{margin-bottom:1rem}
+footer{background:var(--navy);color:var(--on-navy-muted);padding-block:3rem;font-size:.95rem}
+footer h2{font-size:1.7rem;color:#fff;margin-bottom:.5rem}
+footer strong{color:#fff}
+footer .links{margin:1rem 0 1.5rem}
 
 @media (max-width:640px){
-  .hero{grid-template-columns:1fr;gap:1.25rem;padding-block:2.5rem 2rem}
-  .avatar{width:96px;height:96px}
+  .band{padding-block:2.5rem}
+  .hero{grid-template-columns:1fr;gap:1.25rem}
+  .avatar{width:104px;height:104px}
   .entry,.list li{grid-template-columns:1fr;gap:.2rem}
   .feature{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr;gap:.1rem}
   .skills dd{margin-bottom:.6rem}
   .brand{display:none}
@@ -136,9 +184,11 @@ footer .links{margin-bottom:1rem}
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main id="top">
 
-  <div class="hero">
+<div class="band band-hero">
+  <div class="wrap">
+    <div class="hero">
     <div class="avatar">
       <span aria-hidden="true">KT</span>
       <!-- Add a square photo named photo.jpg next to this file. Initials show until then. -->
@@ -157,10 +207,12 @@ footer .links{margin-bottom:1rem}
         <!-- <a class="btn" href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a> -->
       </div>
     </div>
+    </div>
   </div>
+</div>
 
-  <!-- RESEARCH -->
-  <section id="research" aria-labelledby="h-research">
+<section id="research" class="band band-research" aria-labelledby="h-research">
+  <div class="wrap">
     <h2 id="h-research">Research</h2>
     <p class="sub">I’ve built AI for patients, clinicians and regulated industries, and seen where it fails. These are the questions I want to answer in a PhD.</p>
     <ul class="qs">
@@ -174,7 +226,7 @@ footer .links{margin-bottom:1rem}
       </li>
       <li>
         <q>Can foundation models for medical images be trusted on data they weren’t trained on?</q>
-        <small>Building on my MSc dissertation benchmarking SAM and Cellpose across microscopy datasets.</small>
+        <small>Building on my MSc dissertation comparing Cellpose and CellSAM on microscopy images, and fine-tuning for new data.</small>
       </li>
     </ul>
 
@@ -195,8 +247,24 @@ footer .links{margin-bottom:1rem}
       <div>
         <h4>Do foundation segmentation models generalise to new microscopy data?</h4>
         <p class="where">MSc dissertation, Queen’s University Belfast</p>
-        <p>Benchmarked Cellpose and the Segment Anything Model (SAM) on biomedical microscopy datasets, measuring IoU and Dice to assess generalisation and robustness across imaging conditions.</p>
-        <div class="tags"><span>Foundation models</span><span>Segmentation</span><span>Biomedical imaging</span></div>
+        <p>Compared Cellpose and CellSAM, a Segment Anything model adapted for cells, on neuroblastoma microscopy images from the BioImage Archive (S-BIAD634). I then fine-tuned Cellpose on 63 annotated images and evaluated it on a held-out test set, tested how it transferred to a different imaging modality (LIVECell phase-contrast images), and used RCC-8 spatial relations to check whether predicted cells sat where the real ones were.</p>
+        <div class="result">
+          <div><b>0.96</b><span>mean Dice, fine-tuned Cellpose</span></div>
+          <div><b>0.92</b><span>mean IoU, held-out images</span></div>
+          <div><b>63</b><span>annotated training images</span></div>
+        </div>
+        <p><a href="https://github.com/krupalithakur/CellposeVsCellSAM">Code</a> · <a href="https://github.com/krupalithakur/Dissertation_Initial_Phase">Experiments and notebooks</a></p>
+        <div class="tags"><span>Foundation models</span><span>Fine-tuning</span><span>Biomedical imaging</span></div>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="when">2026</div>
+      <div>
+        <h4>Dopamine Delay: responsible AI for ADHD-related impulsive spending</h4>
+        <p class="where">Winner, Deloitte Catalyst AI Hackathon</p>
+        <p>A behavioural fintech prototype that helps people with ADHD manage impulsive spending, built on behavioural economics and responsible AI principles. The design question: how can an AI nudge people at the moment of a decision without manipulating them or encouraging over-reliance? <a href="https://lnkd.in/p/eMc28qtX">Project post</a></p>
+        <!-- Add how it works (e.g. what happens before a purchase), what you built, and a GitHub or demo link if you have one -->
+        <div class="tags"><span>Human-AI interaction</span><span>Behavioural economics</span><span>Responsible AI</span><span>Fintech</span></div>
       </div>
     </article>
     <article class="entry">
@@ -222,14 +290,23 @@ footer .links{margin-bottom:1rem}
       <div>
         <h4>Early detection of fish disease with deep learning</h4>
         <p class="where">Undergraduate research, Mumbai University</p>
-        <p>Built a hybrid CNN and SVM model reaching 99.3% accuracy for early detection of epizootic ulcerative syndrome, deployed as a web app. Led to papers in IEEE Xplore and Springer.</p>
+        <p>Built a hybrid CNN and SVM model reaching 99.3% accuracy for early detection of epizootic ulcerative syndrome, deployed as a web app. Led to papers in IEEE Xplore and Springer. <a href="https://github.com/krupalithakur/Fish-Disease-Detection">Code</a></p>
         <div class="tags"><span>CNN</span><span>Deployment</span><span>Food security</span></div>
       </div>
     </article>
-  </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications" aria-labelledby="h-pubs">
+    <h3>More on GitHub</h3>
+    <ul class="grid">
+      <li class="card"><h4>Flood mapping from satellite images</h4><p>A U-Net that segments flooded areas in satellite imagery, evaluated with Dice and IoU, for faster disaster response.</p><a href="https://github.com/krupalithakur/FloodDetection-U-Net">View code</a></li>
+      <li class="card"><h4>Football match analysis</h4><p>Detects and tracks players, referees and the ball with YOLO, assigns teams by shirt colour, and measures speed and distance using optical flow and perspective transforms.</p><a href="https://github.com/krupalithakur/Football_Analysis">View code</a></li>
+      <li class="card"><h4>Explainable carbon footprint estimates for dairy</h4><p>Predicts greenhouse gas emissions from milk composition data with XGBoost, using SHAP to explain each prediction. Built on simulated data.</p><a href="https://github.com/krupalithakur/carbon-footprint-dairy-ml">View code</a></li>
+      <li class="card"><h4>Machine learning from scratch</h4><p>Linear and logistic regression, decision trees, KNN, k-means, SVM and PCA implemented from the underlying maths.</p><a href="https://github.com/krupalithakur/ML-Models-from-scratch">View code</a></li>
+    </ul>
+    </div>
+</section>
+
+<section id="publications" class="band band-pubs" aria-labelledby="h-pubs">
+  <div class="wrap">
     <h2 id="h-pubs">Publications</h2>
     <p class="sub">Peer-reviewed papers and reports.</p>
     <ol class="pubs" reversed>
@@ -258,10 +335,11 @@ footer .links{margin-bottom:1rem}
         <p>Working group participant at a Belfast session where FinTech founders, compliance professionals, AI engineers and FCA regulators worked out what regulated firms need to deploy AI they can evidence. <a href="https://fintech-tables.com/reports/ai-capability-building-working-session/">Read the report</a></p>
       </div>
     </article>
-  </section>
+    </div>
+</section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" aria-labelledby="h-exp">
+<section id="experience" class="band band-exp" aria-labelledby="h-exp">
+  <div class="wrap">
     <h2 id="h-exp">Experience</h2>
     <p class="sub">Industry roles where I built and evaluated AI in healthcare, insurance and research settings.</p>
 
@@ -327,7 +405,7 @@ footer .links{margin-bottom:1rem}
       <div>
         <h4>MSc Artificial Intelligence</h4>
         <p class="where">Queen’s University Belfast</p>
-        <p>Machine learning, NLP, computer vision, knowledge engineering, AI ethics. Dissertation on foundation models for microscopy segmentation.</p>
+        <p>Machine learning, NLP, computer vision, knowledge engineering, AI ethics. Dissertation on foundation models for microscopy segmentation (Cellpose vs CellSAM).</p>
       </div>
     </article>
     <article class="entry">
@@ -345,10 +423,11 @@ footer .links{margin-bottom:1rem}
       <dt>Programming</dt><dd>Python, SQL, R, Git, FastAPI</dd>
       <dt>Infrastructure</dt><dd>AWS (Lambda, Step Functions, Bedrock, S3), GCP, Azure, Docker, Kubernetes, CI/CD, GPU inference</dd>
     </dl>
-  </section>
+    </div>
+</section>
 
-  <!-- TALKS & AWARDS -->
-  <section id="talks" aria-labelledby="h-talks">
+<section id="talks" class="band band-talks" aria-labelledby="h-talks">
+  <div class="wrap">
     <h2 id="h-talks">Talks &amp; awards</h2>
     <p class="sub">Speaking about AI and building responsible prototypes.</p>
 
@@ -362,7 +441,7 @@ footer .links{margin-bottom:1rem}
     </div>
 
     <ul class="list">
-      <li><span class="when">2026</span><span class="what"><strong>Winner, Deloitte Catalyst AI Hackathon.</strong> <span>A responsible-AI prototype supporting people with ADHD around impulsive spending.</span> <a href="https://lnkd.in/p/eMc28qtX">Post</a></span></li>
+      <li><span class="when">2026</span><span class="what"><strong>Winner, Deloitte Catalyst AI Hackathon</strong> <span>with Dopamine Delay (see Research).</span> <a href="https://lnkd.in/p/eMc28qtX">Post</a></span></li>
       <li><span class="when">Jul 2026</span><span class="what"><strong>Pitch winner, WHIRL 2026 Summer School.</strong> <span>Women’s Health Innovation, Research and Leadership, London: team solution for menstrual health.</span> <a href="https://lnkd.in/p/esVYtaX4">Post</a></span></li>
       <li><span class="when">2026</span><span class="what"><strong>Finalist, NI Tech Awards: Rising Star.</strong> <a href="https://lnkd.in/p/eddszEGc">Post</a></span></li>
       <li><span class="when">2026</span><span class="what"><strong>Speaker, Tech Tides Derry.</strong> <a href="https://www.linkedin.com/feed/update/urn:li:activity:7493965815478829056/">Post</a></span></li>
@@ -370,10 +449,11 @@ footer .links{margin-bottom:1rem}
       <li><span class="when">2026</span><span class="what"><strong>Lovable SheBuilds,</strong> <span>International Women’s Day build event.</span> <a href="https://lnkd.in/p/emYqr4eu">Post</a></span></li>
       <li><span class="when">QUB</span><span class="what"><strong>Presented MenstroSync,</strong> <span>a menstrual health project, at the Queen’s University Belfast Graduate School conference.</span> <a href="https://lnkd.in/p/eJSQVEub">Post</a></span></li>
     </ul>
-  </section>
+    </div>
+</section>
 
-  <!-- COMMUNITY -->
-  <section id="community" aria-labelledby="h-comm">
+<section id="community" class="band band-comm" aria-labelledby="h-comm">
+  <div class="wrap">
     <h2 id="h-comm">Community &amp; teaching</h2>
     <p class="sub">Helping more people, especially women, get into AI.</p>
     <ul class="list">
@@ -383,13 +463,14 @@ footer .links{margin-bottom:1rem}
       <li><span class="when">EMEEN</span><span class="what"><strong>UK Young Academy event,</strong> <span>Royal Academy of Engineering, Belfast, with EMEEN.</span> <a href="https://lnkd.in/p/eFWbqcn2">Post</a></span></li>
       <li><span class="when">2024</span><span class="what"><strong>Data Science Trainer,</strong> <span>Infobyte Careers Institute, India. 90% learner satisfaction.</span></span></li>
     </ul>
-  </section>
+    </div>
+</section>
 
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2 style="font-size:1.6rem;margin-bottom:.5rem;color:var(--ink)">Get in touch</h2>
+    <h2>Get in touch</h2>
     <p>I’m applying for PhD positions starting in 2027 and happy to talk about research ideas. Email <strong>krupali0613@gmail.com</strong>.</p>
     <div class="links">
       <a class="btn primary" href="Krupali_Thakur_CV_2026.pdf">Download CV</a>
